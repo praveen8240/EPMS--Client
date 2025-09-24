@@ -1,0 +1,62 @@
+<div class="dialog-header">
+  <h2 mat-dialog-title>{{ isEdit ? 'Edit Department' : 'Create Department' }}</h2>
+</div>
+
+<form [formGroup]="departmentForm" (ngSubmit)="onSubmit()">
+  <div mat-dialog-content>
+    <mat-form-field class="full-width">
+      <mat-label>Department Name</mat-label>
+      <input matInput formControlName="departmentName" required>
+      <mat-error *ngIf="departmentForm.get('departmentName')?.hasError('required')">
+        Department name is required
+      </mat-error>
+      <mat-error *ngIf="departmentForm.get('departmentName')?.hasError('minlength')">
+        Department name must be at least 2 characters
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Department Code</mat-label>
+      <input matInput formControlName="departmentCode" required>
+      <mat-error *ngIf="departmentForm.get('departmentCode')?.hasError('required')">
+        Department code is required
+      </mat-error>
+      <mat-error *ngIf="departmentForm.get('departmentCode')?.hasError('minlength')">
+        Department code must be at least 2 characters
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="3" required></textarea>
+      <mat-error *ngIf="departmentForm.get('description')?.hasError('required')">
+        Description is required
+      </mat-error>
+    </mat-form-field>
+
+    <!-- <mat-form-field class="full-width">
+      <mat-label>Parent Department</mat-label>
+      <mat-select formControlName="parentDepartmentId">
+        <mat-option [value]="null">None</mat-option>
+        <mat-option 
+          *ngFor="let dept of data.departments" 
+          [value]="dept.id"
+          [disabled]="dept.id === data.department?.id">
+          {{ dept.departmentName }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field> -->
+  </div>
+
+  <div mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="onCancel()">Cancel</button>
+    <button 
+      mat-raised-button 
+      color="primary" 
+      type="submit" 
+      [disabled]="!departmentForm.valid || loading()">
+      <span *ngIf="!loading()">{{ isEdit ? 'Update' : 'Create' }}</span>
+      <mat-spinner *ngIf="loading()" diameter="20"></mat-spinner>
+    </button>
+  </div>
+</form>

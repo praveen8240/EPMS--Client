@@ -1,0 +1,143 @@
+<div class="dialog-header">
+  <h2 mat-dialog-title>{{ isEdit ? 'Edit Employee' : 'Create Employee' }}</h2>
+</div>
+
+<form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+  <div mat-dialog-content class="dialog-content">
+    <div class="form-row">
+      <mat-form-field class="form-field">
+        <mat-label>Username</mat-label>
+        <input matInput formControlName="username" required>
+        <mat-error *ngIf="employeeForm.get('username')?.hasError('required')">
+          Username is required
+        </mat-error>
+        <mat-error *ngIf="employeeForm.get('username')?.hasError('minlength')">
+          Username must be at least 3 characters
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="form-field">
+        <mat-label>Employee Code</mat-label>
+        <input matInput formControlName="employeeCode" required>
+        <mat-error *ngIf="employeeForm.get('employeeCode')?.hasError('required')">
+          Employee code is required
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field class="form-field">
+        <mat-label>First Name</mat-label>
+        <input matInput formControlName="firstName" required>
+        <mat-error *ngIf="employeeForm.get('firstName')?.hasError('required')">
+          First name is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="form-field">
+        <mat-label>Last Name</mat-label>
+        <input matInput formControlName="lastName" required>
+        <mat-error *ngIf="employeeForm.get('lastName')?.hasError('required')">
+          Last name is required
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" formControlName="email" required>
+      <mat-error *ngIf="employeeForm.get('email')?.hasError('required')">
+        Email is required
+      </mat-error>
+      <mat-error *ngIf="employeeForm.get('email')?.hasError('email')">
+        Please enter a valid email
+      </mat-error>
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field class="form-field">
+        <mat-label>Phone</mat-label>
+        <input matInput formControlName="phone" required>
+        <mat-error *ngIf="employeeForm.get('phone')?.hasError('required')">
+          Phone is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="form-field">
+        <mat-label>Date of Birth</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="dateOfBirth" required>
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="employeeForm.get('dateOfBirth')?.hasError('required')">
+          Date of birth is required
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field class="full-width" *ngIf="!isEdit">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" formControlName="password" required>
+      <mat-error *ngIf="employeeForm.get('password')?.hasError('required')">
+        Password is required
+      </mat-error>
+      <mat-error *ngIf="employeeForm.get('password')?.hasError('minlength')">
+        Password must be at least 6 characters
+      </mat-error>
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field class="form-field">
+        <mat-label>Department</mat-label>
+        <mat-select formControlName="departmentId" required>
+          <mat-option *ngFor="let dept of departments()" [value]="dept.departmentId">
+            {{ dept.departmentName }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="employeeForm.get('departmentId')?.hasError('required')">
+          Department is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field class="form-field">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status" required>
+          <mat-option *ngFor="let status of statusOptions" [value]="status.value">
+            {{ status.label }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="employeeForm.get('status')?.hasError('required')">
+          Status is required
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- TODO: Add designation and branch selects when services are available -->
+    <mat-form-field class="full-width">
+      <mat-label>Designation ID</mat-label>
+      <input matInput type="number" formControlName="designationId" required>
+      <mat-error *ngIf="employeeForm.get('designationId')?.hasError('required')">
+        Designation is required
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Branch ID</mat-label>
+      <input matInput type="number" formControlName="branchId" required>
+      <mat-error *ngIf="employeeForm.get('branchId')?.hasError('required')">
+        Branch is required
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="onCancel()">Cancel</button>
+    <button 
+      mat-raised-button 
+      color="primary" 
+      type="submit" 
+      [disabled]="!employeeForm.valid || loading()">
+      <span *ngIf="!loading()">{{ isEdit ? 'Update' : 'Create' }}</span>
+      <mat-spinner *ngIf="loading()" diameter="20"></mat-spinner>
+    </button>
+  </div>
+</form>

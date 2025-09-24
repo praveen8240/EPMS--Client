@@ -1,0 +1,30 @@
+<div class="dashboard-container">
+  <h1 class="dashboard-title">Employee Management System Dashboard</h1>
+  
+  <div class="dashboard-grid">
+    <mat-card 
+      *ngFor="let card of cards()" 
+      class="dashboard-card"
+      [style.border-left-color]="card.color">
+      
+      <mat-card-header>
+        <div mat-card-avatar class="card-avatar" [style.background-color]="card.color">
+          <mat-icon class="card-icon">{{ card.icon }}</mat-icon>
+        </div>
+        <mat-card-title>{{ card.title }}</mat-card-title>
+      </mat-card-header>
+      
+      <mat-card-content>
+        <div class="card-count">{{ card.count }}</div>
+        <div class="card-description">Total {{ card.title.toLowerCase() }}</div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-button [routerLink]="card.route" color="primary">
+          <mat-icon>arrow_forward</mat-icon>
+          View {{ card.title }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>
