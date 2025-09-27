@@ -1,20 +1,18 @@
 export interface Designation {
-  id?: number;
+  designationId?: number;
   designationName: string;
   designationCode: string;
-  level: string;
-  createdDate?: string;
-  updatedDate?: string;
+  level: number;
 }
 
 export interface CreateDesignationRequest {
   designationName: string;
   designationCode: string;
-  level: string;
+  level: number;
 }
 
 export interface UpdateDesignationRequest {
   designationName: string;
   designationCode: string;
-  level: string;
+  level: number;
 }

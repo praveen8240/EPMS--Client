@@ -1,0 +1,52 @@
+<div class="dialog-header">
+  <h2 mat-dialog-title>{{ isEdit ? 'Edit Designation' : 'Create Designation' }}</h2>
+</div>
+
+<form [formGroup]="designationForm" (ngSubmit)="onSubmit()">
+  <div mat-dialog-content>
+    <mat-form-field class="full-width">
+      <mat-label>Designation Name</mat-label>
+      <input matInput formControlName="designationName" required>
+      <mat-error *ngIf="designationForm.get('designationName')?.hasError('required')">
+        Designation name is required
+      </mat-error>
+      <mat-error *ngIf="designationForm.get('designationName')?.hasError('minlength')">
+        Designation name must be at least 2 characters
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Designation Code</mat-label>
+      <input matInput formControlName="designationCode" required>
+      <mat-error *ngIf="designationForm.get('designationCode')?.hasError('required')">
+        Designation code is required
+      </mat-error>
+      <mat-error *ngIf="designationForm.get('designationCode')?.hasError('minlength')">
+        Designation code must be at least 2 characters
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field class="full-width">
+      <mat-label>Level</mat-label>
+      <input matInput type="number" formControlName="level" required>
+      <mat-error *ngIf="designationForm.get('level')?.hasError('required')">
+        Level is required
+      </mat-error>
+      <mat-error *ngIf="designationForm.get('level')?.hasError('min')">
+        Level must be at least 1
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="onCancel()">Cancel</button>
+    <button 
+      mat-raised-button 
+      color="primary" 
+      type="submit" 
+      [disabled]="!designationForm.valid || loading()">
+      <span *ngIf="!loading()">{{ isEdit ? 'Update' : 'Create' }}</span>
+      <mat-spinner *ngIf="loading()" diameter="20"></mat-spinner>
+    </button>
+  </div>
+</form>
