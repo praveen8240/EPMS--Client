@@ -1,0 +1,217 @@
+@use 'sass:math';
+@use 'sass:color';
+
+// --- Color Palette for Styling ---
+$primary-color: #6200ea;
+$accent-color: #03dac6;
+$background-color: #f5f7fa;
+$text-color: #212121;
+$card-bg: rgba(255, 255, 255, 0.1);
+$card-border: rgba(255, 255, 255, 0.2);
+$shadow-color: rgba(0, 0, 0, 0.2);
+$primary-light: color.adjust($primary-color, $lightness: 20%);
+
+// --- Attendance Form Component Styles ---
+.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.dialog-header {
+  margin-bottom: 16px;
+}
+
+:host-context(app-attendance-form) {
+  ::ng-deep .mat-mdc-form-field {
+    .mat-mdc-text-field-wrapper {
+      background: $card-bg;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+    }
+    .mat-mdc-form-field-flex {
+      padding: 0 12px;
+    }
+    .mdc-text-field--focused {
+      .mdc-line-ripple {
+        background-color: $accent-color !important;
+      }
+    }
+    .mat-mdc-form-field-label {
+      color: $text-color;
+    }
+    .mat-mdc-form-field-infix {
+      input,
+      mat-select {
+        color: $text-color;
+        caret-color: $accent-color;
+      }
+    }
+    .mat-mdc-form-field-error {
+      color: #f44336;
+      font-size: 12px;
+    }
+  }
+  button[mat-raised-button] {
+    background: linear-gradient(45deg, $primary-color, $primary-light);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px $shadow-color;
+    }
+    &[disabled] {
+      background: linear-gradient(45deg, #9e9e9e, #bdbdbd);
+      cursor: not-allowed;
+    }
+  }
+  mat-spinner {
+    margin: 0 auto;
+  }
+}
+
+// --- Attendance List Component Styles ---
+.attendance-card {
+  background: $card-bg;
+  backdrop-filter: blur(10px);
+  border: 1px solid $card-border;
+  box-shadow: 0 8px 32px $shadow-color;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 1200px;
+  margin: 24px auto;
+  animation: fadeIn 0.5s ease-in-out;
+
+  @media (max-width: 600px) {
+    max-width: 90%;
+    padding: 16px;
+  }
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mt-16 {
+  margin-top: 16px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.filter-field {
+  width: 200px;
+  margin-right: 16px;
+}
+
+mat-card-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+mat-card-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: $text-color;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+::ng-deep .mat-mdc-table {
+  background: transparent;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+}
+
+::ng-deep .mat-mdc-header-cell {
+  background: $card-bg;
+  color: $text-color;
+  font-weight: 600;
+  padding: 12px;
+  border-bottom: none;
+}
+
+::ng-deep .mat-mdc-cell {
+  background: $card-bg;
+  color: $text-color;
+  padding: 12px;
+  border-bottom: none;
+  transition: background 0.3s ease;
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+
+::ng-deep .mat-mdc-row {
+  border-radius: 8px;
+  &:hover {
+    box-shadow: 0 2px 8px $shadow-color;
+  }
+}
+
+:host-context(app-attendance-list) {
+  button[mat-raised-button] {
+    background: linear-gradient(45deg, $primary-color, $primary-light);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px $shadow-color;
+    }
+    &[disabled] {
+      background: linear-gradient(45deg, #9e9e9e, #bdbdbd);
+      cursor: not-allowed;
+    }
+  }
+  mat-spinner {
+    margin: 0 auto;
+  }
+  ::ng-deep .mat-mdc-form-field {
+    .mat-mdc-text-field-wrapper {
+      background: $card-bg;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+    }
+    .mat-mdc-form-field-flex {
+      padding: 0 12px;
+    }
+    .mdc-text-field--focused {
+      .mdc-line-ripple {
+        background-color: $accent-color !important;
+      }
+    }
+    .mat-mdc-form-field-label {
+      color: $text-color;
+    }
+    .mat-mdc-form-field-infix {
+      input,
+      mat-select {
+        color: $text-color;
+        caret-color: $accent-color;
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

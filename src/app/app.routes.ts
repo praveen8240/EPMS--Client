@@ -7,6 +7,7 @@ import { authGuard } from './core/guards/auth.guard';
 import { DesignationListComponent } from './features/designation/designation-list/designation-list.component';
 import { BranchListComponent } from './features/branch/branch.component';
 import { RoleListComponent } from './features/role/role.component';
+import { AttendanceListComponent } from './features/attendance/attendance.component';
 
 export const routes: Routes = [
   { path: '', redirectTo: '/dashboard', pathMatch: 'full' },
@@ -18,7 +19,7 @@ export const routes: Routes = [
   { path: 'designations', component: DesignationListComponent, canActivate: [authGuard]  }, // Placeholder
   { path: 'branches',component: BranchListComponent, canActivate: [authGuard] }, // Placeholder
   { path: 'roles',component: RoleListComponent, canActivate: [authGuard] }, // Placeholder
-  { path: 'attendance', redirectTo: '/dashboard' }, // Placeholder
+  { path: 'attendance', component: AttendanceListComponent, canActivate: [authGuard]}, // Placeholder
   { path: 'leave-types', redirectTo: '/dashboard' }, // Placeholder
   { path: '**', redirectTo: '/dashboard' }
 ];
